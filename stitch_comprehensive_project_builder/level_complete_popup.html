@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level Complete — Bubble Shooter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00B8E6',
+        'on-primary': '#001F28',
+        'primary-container': '#00D2FF',
+        'on-primary-container': '#002B38',
+        'secondary': '#2A3E84',
+        'on-secondary': '#F0F6FF',
+        'secondary-container': '#1E2D66',
+        'on-secondary-container': '#D6E4FF',
+        'accent': '#FFC82C',
+        'on-accent': '#291800',
+        'success': '#22D86A',
+        'on-success': '#042912',
+        'warning': '#FF9124',
+        'on-warning': '#2B1200',
+        'error': '#E02847',
+        'on-error': '#FFFFFF',
+        'background': '#0D1536',
+        'on-background': '#F4F8FF',
+        'surface': '#141E4A',
+        'surface-container-low': '#10193D',
+        'surface-container': '#1B285E',
+        'surface-container-high': '#243575',
+        'surface-container-highest': '#2F438F',
+        'on-surface': '#F4F8FF',
+        'on-surface-variant': '#B4C4EC',
+        'outline': '#7A8EC2',
+        'outline-variant': '#364A8C',
+        'scrim': '#060A1F',
+        'bubble-red': '#FF3D5A',
+        'bubble-blue': '#1DA1FF',
+        'bubble-yellow': '#FFD21E',
+        'bubble-green': '#22D86A',
+        'bubble-purple': '#A84DFF',
+        'bubble-orange': '#FF8A1F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '80ms',
+        'popup-enter': '220ms',
+        'popup-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'popup-enter': '0ms',
+        'popup-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'popup-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'popup-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-background overflow-hidden flex items-center justify-center px-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Soft Scrim Layer -->
+    <div class="absolute inset-0 bg-scrim/80" aria-hidden="true"></div>
+
+    <!-- Centered Floating Celebration Popup -->
+    <dialog open data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="win-title" class="relative z-10 m-0 w-full max-w-sm rounded-xl bg-surface p-gutter-xl text-on-surface shadow-2xl border-2 border-accent/60 flex flex-col items-center text-center gap-gutter-lg">
+      <!-- Celebration Ribbon Header -->
+      <header class="flex flex-col items-center gap-gutter-xs">
+        <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">LEVEL 24</span>
+        <h1 id="win-title" class="font-headline text-headline-lg-mobile text-accent" data-design-text-token="headline-lg-mobile">LEVEL COMPLETE!</h1>
+      </header>
+
+      <!-- Large 3-Star Rating Showcase -->
+      <div class="flex items-end justify-center gap-gutter-md py-gutter-xs" aria-label="3 out of 3 stars earned">
+        <span class="material-symbols-outlined text-[44px] text-accent -rotate-12 drop-shadow" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        <span class="material-symbols-outlined text-[56px] text-accent -mt-3 drop-shadow" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        <span class="material-symbols-outlined text-[44px] text-accent rotate-12 drop-shadow" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+      </div>
+
+      <!-- Score & Coins Summary Tiles -->
+      <section class="w-full grid grid-cols-2 gap-gutter-md">
+        <div class="rounded-lg bg-surface-container p-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SCORE</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">18,950</span>
+          <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">+1,200 Bonus</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container p-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">COINS EARNED</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">monetization_on</span>
+            <span class="font-headline text-headline-md text-accent tabular-nums" data-design-text-token="headline-md">+120</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Added to bank</span>
+        </div>
+      </section>
+
+      <!-- Optional Rewarded Ad to Double Coins -->
+      <button data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="w-full min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-accent text-on-accent border-b-4 border-on-accent/30 shadow-lg flex items-center justify-center gap-gutter-sm active:translate-y-0.5 transition-transform duration-press ease-press">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">WATCH AD: 2X COINS (+240)</span>
+      </button>
+
+      <!-- Primary & Secondary Actions -->
+      <footer class="w-full flex flex-col gap-gutter-md">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-14 px-gutter-xl py-gutter-md rounded-full bg-success text-on-success border-b-4 border-on-success/30 shadow-xl flex items-center justify-center gap-gutter-sm active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">NEXT LEVEL</span>
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary border-b-4 border-scrim/50 shadow-md flex items-center justify-center gap-gutter-xs active:translate-y-0.5 transition-transform duration-press ease-press">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">replay</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">REPLAY</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary border-b-4 border-scrim/50 shadow-md flex items-center justify-center gap-gutter-xs active:translate-y-0.5 transition-transform duration-press ease-press">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">HOME</span>
+          </button>
+        </div>
+      </footer>
+    </dialog>
+
+  </div>
+
+
+</body></html>

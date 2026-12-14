@@ -1,0 +1,708 @@
+BUBBLE SHOOTER — COMPLETE STITCH UI DESIGN MASTER PROMPT
+Version: 1.0
+Target: Google Stitch AI
+Platform: Android
+Game Type: Classic 2D Bubble Shooter Puzzle
+Orientation: Portrait
+Visual Direction: Classic Bubble Shooter + Unique Premium Casual Game UI
+
+============================================================
+1. YOUR ROLE AND MAIN OBJECTIVE
+============================================================
+
+Act as a senior mobile game UI/UX designer, casual-game art director, and design-system specialist.
+
+Design a complete, polished, production-quality Android game UI for a classic Bubble Shooter puzzle game. The game must feel immediately familiar to players of classic bubble shooter games, but its visual identity, interface composition, icons, cards, buttons, backgrounds, and presentation must be original and recognizable.
+
+This is NOT a generic mobile app dashboard. It is a real casual puzzle game interface. Design it like a professionally released mobile game with a strong visual identity, playful details, satisfying feedback, clear hierarchy, and carefully designed gameplay HUD.
+
+The game must retain the classic Bubble Shooter experience:
+- Colorful bubbles arranged in a formation near the top.
+- A bubble cannon/shooter near the bottom.
+- The player aims and shoots bubbles.
+- Matching 3 or more bubbles of the same color pops them.
+- Detached bubbles fall away.
+- The player completes level objectives with limited shots.
+- Classic mode is the main and only core game mode for the initial release.
+
+Do not redesign the game into a futuristic sci-fi game, casino game, children's learning app, or generic productivity dashboard. The visual style should be cheerful, polished, colorful, clean, and premium while remaining recognizably classic.
+
+IMPORTANT: Build the actual UI screens and reusable components, not just a moodboard or a few decorative mockups. Maintain consistency across every screen.
+
+============================================================
+2. CORE PRODUCT DETAILS
+============================================================
+
+Game name: Use the temporary title "BUBBLE SHOOTER". Keep the title easy to replace later.
+Platform: Android only.
+Orientation: Portrait.
+Game engine target: Godot 4.x.
+Game mode: Classic.
+Levels: Unlimited progression.
+Graphics: Classic 2D bubble-shooter visuals.
+Monetization: Unity Ads.
+Primary interaction: Touch input.
+Target devices: Low-end and mid-range Android phones as well as modern Android phones.
+
+The UI must support common portrait phone aspect ratios. Design primarily for a 360 x 800 dp reference viewport, while ensuring that the layout adapts to smaller and taller screens.
+
+Use safe areas for status/navigation bars. Do not place important buttons or text beneath system UI.
+
+============================================================
+3. VISUAL IDENTITY AND ART DIRECTION
+============================================================
+
+Create an original visual identity that feels like a premium classic puzzle game.
+
+Visual characteristics:
+- Bright, friendly, colorful, and inviting.
+- Soft dimensionality with tasteful highlights and shadows.
+- Rounded, tactile buttons that look pressable.
+- Bubble surfaces with subtle glossy highlights and depth.
+- Gentle gradients where useful, but avoid excessive gradients.
+- Clear contrast and readable text.
+- Carefully controlled decorative elements.
+- Smooth, satisfying visual feedback.
+- A polished game-world atmosphere rather than a flat app interface.
+
+Suggested palette:
+- Main background: deep navy, midnight blue, or rich blue-purple.
+- Secondary surfaces: slightly lighter blue or soft indigo.
+- Primary action: bright aqua, sky blue, or turquoise.
+- Secondary accent: warm yellow/gold for rewards and coins.
+- Positive state: fresh green.
+- Warning state: warm orange.
+- Error state: coral red.
+- Bubble colors: vivid red, blue, yellow, green, purple, and orange.
+
+Do not use every accent color everywhere. Keep the interface balanced. Bubble colors should remain visually distinct from one another, including for players with common color-vision differences. Use subtle symbols, patterns, or highlight variations where helpful.
+
+Typography:
+- Use a friendly, rounded, highly readable sans-serif font.
+- Use strong hierarchy for level numbers, scores, and primary actions.
+- Avoid thin fonts and tiny text.
+- Button labels must be short and readable.
+- Use consistent font sizes and weights.
+- Avoid decorative display fonts for important gameplay information.
+
+Icon style:
+- Use a consistent family of simple, friendly, rounded icons.
+- Icons must be recognizable at small sizes.
+- Avoid mixing outline icons with unrelated 3D icons.
+- Use original icon treatments where possible.
+- Every icon-only button must have a clear accessible touch target and, where appropriate, a label or tooltip.
+
+============================================================
+4. THE MOST IMPORTANT UI RULE: NO PAPER-LIKE PANELS
+============================================================
+
+Do NOT make the interface look like sheets of paper, notebook pages, documents, forms, white paper cards, or stacked rectangular sheets.
+
+Avoid:
+- White paper-like panels.
+- Flat rectangular cards with thin grey borders.
+- Notebook or clipboard styling.
+- Document-page layouts.
+- Spreadsheet-like lists.
+- Plain white modal windows.
+- Generic web dashboard cards.
+- Excessive outlines around every item.
+
+Instead, use game-native UI surfaces:
+- Soft rounded panels with colored fills.
+- Layered, floating game panels.
+- Deep but subtle shadows.
+- Soft inner highlights.
+- Rounded capsule buttons.
+- Small decorative bubble motifs.
+- Curved or scalloped panel edges only when they improve the composition.
+- Reward tiles that feel like collectible game objects.
+- Level buttons that feel like tactile game pieces.
+- Compact pop-up panels with a clear focus.
+- A consistent visual depth system.
+
+Panels should feel integrated into the game world, not like pieces of paper placed on top of a background.
+
+Use visual variety without losing consistency. Not every element should be inside a card. Some information can sit directly on the background with a subtle shadow or contrasting text.
+
+============================================================
+5. GLOBAL LAYOUT AND NAVIGATION
+============================================================
+
+Create a consistent global layout system.
+
+Main screens:
+1. Splash / Loading Screen
+2. Home Screen
+3. Level Selection Screen
+4. Main Gameplay Screen
+5. Pause Popup
+6. Level Complete Popup
+7. Level Failed Popup
+8. Daily Reward Popup
+9. Shop Screen
+10. Booster Selection / Inventory
+11. Achievement Screen
+12. Settings Popup
+13. Exit Confirmation Popup
+14. No Internet / Connection Notice
+15. Ad Loading / Ad Unavailable Feedback State
+
+The initial release has Classic Mode only. Do not create unnecessary mode-selection pages or show locked modes that are not part of the approved scope.
+
+Navigation:
+- Home is the central hub.
+- Play / Continue opens the latest unlocked level or level selection, depending on the chosen UX flow.
+- Level Selection opens from the Home Screen.
+- Shop, Daily Reward, Achievements, and Settings are accessible from Home.
+- Gameplay pause opens a compact overlay, not a completely unrelated screen.
+- Result popups provide clear Next Level, Retry, and Home actions.
+
+Use consistent back navigation. Android system back should close the current popup first, then return to the previous screen. Never unexpectedly exit during an active level without a confirmation.
+
+============================================================
+6. SPLASH / LOADING SCREEN
+============================================================
+
+Design a polished opening screen.
+
+Required elements:
+- Game logo/title.
+- A small animated bubble arrangement or bubble trail.
+- A clear progress/loading indicator.
+- A short loading message such as "Getting bubbles ready..."
+- Background with a subtle game-world pattern.
+
+Do not overload this screen with buttons or advertisements. The logo and loading feedback should be the focus.
+
+============================================================
+7. HOME SCREEN — COMPLETE DESIGN
+============================================================
+
+The Home Screen is the most important non-gameplay screen. It should feel exciting and welcoming immediately.
+
+Composition:
+- Full-screen illustrated game background with a subtle bubble pattern.
+- Game logo near the upper area.
+- Player/profile button.
+- Coin balance displayed in a compact pill-shaped counter.
+- Settings button.
+- A prominent central Play button.
+- Continue / current level information.
+- Daily Reward entry point.
+- Shop entry point.
+- Achievements entry point.
+- A compact bottom navigation or a small group of secondary actions.
+
+Suggested hierarchy:
+A. Top area:
+   - Logo.
+   - Profile/avatar.
+   - Coin counter with coin icon and plus button.
+   - Settings icon.
+
+B. Main focus:
+   - Large, visually dominant PLAY button.
+   - Current level indicator, for example "LEVEL 24".
+   - A small "CONTINUE" label if the player has saved progress.
+   - Decorative bubble cluster around the central area, without blocking controls.
+
+C. Secondary actions:
+   - Daily Reward.
+   - Shop.
+   - Achievements.
+
+D. Bottom area:
+   - Banner advertisement placeholder area, only if the ad is successfully loaded.
+   - Reserve enough space so the banner never overlaps buttons or navigation.
+
+Home Screen interaction requirements:
+- Play/Continue opens the next playable level.
+- Level button opens Level Selection.
+- Coin plus button opens Shop.
+- Daily Reward opens the Daily Reward popup.
+- Shop opens Shop.
+- Achievements opens Achievements.
+- Settings opens Settings popup.
+
+Do not show every feature as a large rectangular card. Use a balanced composition with a strong central Play button and smaller secondary controls.
+
+============================================================
+8. LEVEL SELECTION SCREEN
+============================================================
+
+Design a polished, scrollable level map or level grid. It must support unlimited levels.
+
+Required elements:
+- Back button.
+- Screen title: "LEVELS".
+- Current coin balance.
+- Scrollable level grid.
+- Completed levels with earned star indicators.
+- Current unlocked level highlighted.
+- Locked levels shown with a lock symbol.
+- Clear visual distinction between completed, current, and locked levels.
+- Optional small progress indicator.
+
+Level button design:
+- Rounded circular or soft hexagonal game-piece style.
+- Each level number centered and readable.
+- Completed levels show stars or a small completion marker.
+- Current level uses a tasteful glow, bounce, or highlight.
+- Locked levels use reduced contrast but remain legible.
+- Do not use plain spreadsheet-like numbered rows.
+
+Unlimited progression requirements:
+- The screen must support long scrolling and efficient navigation.
+- Add a "Continue" or "Current Level" shortcut.
+- Do not render thousands of level buttons simultaneously.
+- Use virtualized or paginated data in implementation.
+- The visual design should work even when the level number becomes large, such as 1,250 or 10,000.
+
+Ad placement:
+- A reserved banner area may appear at the bottom.
+- It must not cover level buttons or interfere with scrolling.
+- No interstitial ad should appear merely because the user opened this screen.
+
+============================================================
+9. MAIN GAMEPLAY SCREEN — HIGHEST PRIORITY
+============================================================
+
+This is the most important screen. Give it the greatest design attention.
+
+The gameplay screen must prioritize the bubble board and shooting interaction. Decorative UI must never reduce the playable area unnecessarily.
+
+Gameplay layout from top to bottom:
+
+A. Top HUD:
+- Pause button in the top-left.
+- Level label/number near the top center.
+- Score display.
+- Remaining shots display.
+- Optional small progress/objective indicator.
+
+B. Bubble board:
+- Main bubble formation in the upper and middle area.
+- Bubbles arranged in a clean, readable grid/hexagonal pattern.
+- Enough space between the board and the cannon.
+- Distinct bubble colors with clear highlights.
+- Obstacles, if used in later levels, must be visually distinct from normal bubbles.
+- The board must remain the main visual focus.
+
+C. Shooting area:
+- Cannon centered near the bottom.
+- Current bubble displayed in the cannon.
+- Next bubble preview shown nearby.
+- Aiming guide shown as a dotted or subtle trajectory line.
+- Aim line must not overwhelm the board.
+- The cannon must be visually clear and easy to understand.
+- Provide enough touch area for aiming.
+
+D. Bottom controls:
+- Optional swap bubble button.
+- Booster buttons only when available and relevant.
+- No unnecessary menu row that reduces the playfield.
+
+Gameplay HUD rules:
+- Score, shots, and level must be readable at a glance.
+- Use small rounded capsules or integrated HUD elements rather than large cards.
+- Keep the pause button easy to reach.
+- Do not place a banner ad over or inside the active gameplay board.
+- No interstitial ads during shooting or active gameplay.
+- Do not let popups cover the cannon while the player is aiming.
+
+Bubble visual design:
+- Use polished 2D bubble sprites with a consistent light source.
+- Each bubble should have a subtle outer rim, highlight, and soft shadow.
+- Colors must be distinct and readable.
+- Avoid overly realistic glass rendering that makes the bubbles hard to distinguish.
+- Keep the visual language close to classic bubble shooter games.
+
+Cannon visual design:
+- Friendly, simple, rounded cannon.
+- Must visually communicate the shooting direction.
+- Use the same art direction as the bubbles.
+- Avoid weapon-like, military, or aggressive styling.
+
+============================================================
+10. PAUSE POPUP
+============================================================
+
+When the player taps Pause, show a centered floating game panel over a dimmed gameplay background.
+
+Required content:
+- Title: "PAUSED".
+- Resume button as the primary action.
+- Restart button.
+- Home button.
+- Sound toggle.
+- Music toggle.
+- Close button if appropriate.
+
+Design:
+- Compact rounded panel.
+- Strong visual hierarchy.
+- Buttons should look tactile.
+- Keep the gameplay visible behind the overlay.
+- Use a soft dim layer, not a completely opaque screen.
+- Do not show an interstitial ad inside the pause popup.
+
+Restart and Home actions should ask for confirmation if progress could be lost.
+
+============================================================
+11. LEVEL COMPLETE POPUP
+============================================================
+
+Create a rewarding victory experience.
+
+Required content:
+- Celebration title: "LEVEL COMPLETE!"
+- Three-star rating area.
+- Score summary.
+- Coins earned.
+- Optional remaining-shots bonus.
+- Primary button: "NEXT LEVEL".
+- Secondary button: "REPLAY".
+- Home icon/button.
+
+Visual treatment:
+- Bright celebratory background details.
+- Bubble burst or star particle accents.
+- Large, satisfying star presentation.
+- Reward coin animation.
+- The popup should feel like a game reward, not a document or report.
+
+Advertisement rules:
+- The player may optionally watch a Rewarded Ad to double coins.
+- The Double Coins button must clearly say "WATCH AD" or show a rewarded-ad icon.
+- Do not automatically double rewards.
+- Interstitial placement is controlled separately by the ad manager and may occur after every three successful level completions, at a natural transition.
+- Never show a Rewarded Ad without the player's explicit tap.
+
+============================================================
+12. LEVEL FAILED POPUP
+============================================================
+
+Create a supportive, non-punishing failure state.
+
+Required content:
+- Title: "TRY AGAIN" or "LEVEL FAILED".
+- Short friendly message.
+- Retry button.
+- Home button.
+- Optional "Continue" button if the player can receive an extra chance by watching a Rewarded Ad.
+
+Rewarded Continue:
+- Clearly label it as an optional video ad.
+- Show the exact benefit, such as "Get 5 Extra Shots".
+- Do not make the free Retry button visually hidden or difficult to find.
+- If the ad is unavailable, show a friendly message and keep Retry available.
+- Never grant the reward if the ad was not completed successfully.
+
+Avoid harsh red warning screens or shame-based messages. Keep the game friendly.
+
+============================================================
+13. DAILY REWARD POPUP
+============================================================
+
+Design a collectible-style daily reward popup.
+
+Required content:
+- Title: "DAILY REWARD".
+- Day/streak indicator.
+- Current reward highlighted.
+- Coin or booster illustration.
+- Claim button.
+- Optional seven-day reward track.
+
+Design:
+- Reward objects should look like collectible game items.
+- Use rounded slots or small reward capsules.
+- Do not use paper calendars, document tables, or plain white boxes.
+- Clearly show which day is available, claimed, or upcoming.
+- If the reward has already been claimed, show a clear "CLAIMED" state and next reset information where appropriate.
+
+Do not use fake countdowns. Show a timer only when the game has a real reset-time source.
+
+============================================================
+14. SHOP SCREEN
+============================================================
+
+Create a visually rich but simple in-game shop.
+
+Shop categories:
+- Bubble Skins.
+- Cannon Skins.
+- Background Themes.
+- Pop Effects.
+- Optional Booster bundles.
+
+Each item should use a visual preview, short name, price, and state:
+- Available.
+- Owned.
+- Selected.
+- Locked.
+
+Use a game-item grid with rounded collectible tiles. Avoid generic e-commerce product cards or paper-like list rows.
+
+Currency:
+- Use a coin icon and clear numeric balance.
+- A plus button opens the coin/reward options.
+- Do not imply real-money purchases unless a real purchase system is implemented.
+- Initial release may use only earned in-game coins.
+
+============================================================
+15. BOOSTER INVENTORY / SELECTION
+============================================================
+
+Create a compact booster selection interface.
+
+Booster examples:
+- Aim Guide.
+- Color Swap.
+- Extra Shots.
+- Precision Shot.
+- Bubble Cleaner.
+
+For each booster:
+- Show a clear icon/illustration.
+- Show its name.
+- Show available quantity.
+- Show a short one-line description.
+- Show a clear Use button.
+
+Do not let the player accidentally spend a booster with one careless tap. If a booster has a meaningful cost, show a confirmation or clear cost indicator.
+
+Keep the interface compact and consistent with the game style.
+
+============================================================
+16. ACHIEVEMENTS SCREEN
+============================================================
+
+Design an achievement collection screen.
+
+Examples:
+- First Pop.
+- Beginner: complete 10 levels.
+- Expert: complete 100 levels.
+- Bubble Master: pop 1,000 bubbles.
+- Perfect Shot: complete a level with a special performance condition.
+
+Each achievement item should include:
+- Unique icon or badge.
+- Title.
+- Short description.
+- Progress bar if incomplete.
+- Reward amount if applicable.
+- Claimed/locked/completed state.
+
+Use collectible badge visuals and rounded game panels. Do not use a spreadsheet-like list.
+
+============================================================
+17. SETTINGS POPUP
+============================================================
+
+Required settings:
+- Sound: On/Off.
+- Music: On/Off.
+- Vibration: On/Off.
+- Language.
+- Privacy Policy.
+- Terms of Service.
+- Restore/Reset progress only if supported and safely confirmed.
+
+Design:
+- Compact, organized settings popup.
+- Use clear toggles.
+- Use readable labels.
+- Avoid unnecessary technical settings.
+- Confirm destructive actions.
+- Do not make the player navigate through many nested screens for basic settings.
+
+============================================================
+18. UNITY ADS — UI STATES AND PLACEMENT
+============================================================
+
+The game uses Unity Ads. Design the UI to support these ad placements, but do not make ads look like game rewards unless they are clearly labeled.
+
+Banner:
+- Reserve a stable banner area on Home Screen.
+- A banner may also appear on Level Selection.
+- Never overlap gameplay, buttons, or scrollable content.
+- If no ad is loaded, collapse or hide the reserved ad area cleanly.
+
+Interstitial:
+- No dedicated fake ad screen.
+- Interstitial is managed at natural transitions after every 3 successful level completions, subject to frequency caps and SDK availability.
+- Never show during active gameplay, aiming, shooting, pause, or immediately after app launch.
+- Do not trigger repeated interstitials when the player taps multiple buttons quickly.
+
+Rewarded:
+- Optional Double Coins on Level Complete.
+- Optional Extra Shots / Continue on Level Failed.
+- Optional Booster or bonus reward in relevant screens.
+- Clearly display "WATCH AD" and the exact reward.
+- Only show the reward as earned after the SDK confirms successful completion.
+- If the ad is unavailable, show a small friendly message and preserve the normal game flow.
+
+Design ad-related states:
+- Ad loading state, only if a loading state is necessary.
+- Ad unavailable message.
+- Reward granted confirmation.
+- Reward not granted / ad not completed state.
+
+Do not create fake close buttons over actual ad content. The ad SDK controls its own ad presentation and close behavior.
+
+============================================================
+19. POPUP, MODAL, AND MICRO-INTERACTION SYSTEM
+============================================================
+
+Create a consistent popup system for all screens.
+
+Popup rules:
+- Use centered floating panels with rounded corners.
+- Use a dimmed backdrop.
+- Keep panels compact and focused.
+- Use one clear primary action.
+- Secondary actions should be visually quieter.
+- Use consistent close-button placement.
+- Ensure popups fit smaller Android screens.
+- Avoid paper-like white panels.
+- Avoid excessive nested popups.
+
+Micro-interactions:
+- Button press scale feedback.
+- Soft hover/selection glow where appropriate.
+- Bubble pop feedback.
+- Coin count increment animation.
+- Star reveal animation.
+- Level button selection feedback.
+- Reward claim feedback.
+- Toggle state transitions.
+- Smooth screen transitions.
+
+Animations must be short and responsive. Do not delay gameplay for decorative animations.
+
+============================================================
+20. ACCESSIBILITY AND USABILITY
+============================================================
+
+- Maintain readable contrast.
+- Use sufficiently large touch targets, ideally around 48 dp or more.
+- Do not rely only on color to communicate locked/completed states.
+- Keep text readable on smaller phones.
+- Support Android safe areas.
+- Avoid tiny close buttons.
+- Provide clear feedback after every important action.
+- Prevent accidental double taps from triggering duplicate purchases, rewards, or level starts.
+- Keep the most important gameplay controls within comfortable thumb reach.
+- Use simple English labels in the initial design; keep the layout ready for localization.
+
+============================================================
+21. RESPONSIVE AND IMPLEMENTATION NOTES
+============================================================
+
+Although the design target is Android portrait, layouts must adapt to different screen sizes.
+
+Design for:
+- 360 x 800 dp reference viewport.
+- Smaller Android phones.
+- Taller Android phones.
+- Different display densities.
+- System status and navigation areas.
+
+Implementation handoff:
+- Use reusable components for buttons, counters, panels, popups, level tiles, reward tiles, and HUD elements.
+- Use consistent spacing, corner radius, typography, and shadows.
+- Name layers and components clearly.
+- Keep UI elements separated logically.
+- Use scalable vector icons or clean sprite assets where possible.
+- Avoid embedding text into background images.
+- Keep text editable.
+- Keep buttons and counters as separate elements.
+- Provide clear states for default, pressed, disabled, selected, locked, completed, and loading.
+- Use placeholder assets only when necessary, and label them clearly.
+- Do not present a static screenshot as a functional UI prototype.
+
+Important technical boundary:
+Stitch is responsible for UI design and visual layout. Do not pretend that the design alone implements Godot gameplay logic, bubble physics, save data, or Unity Ads SDK. Provide a clean design handoff so those systems can be implemented in Godot.
+
+============================================================
+22. REQUIRED DESIGN DELIVERABLES
+============================================================
+
+Create the complete UI set, not only the Home Screen.
+
+Required deliverables:
+1. Splash / Loading Screen.
+2. Home Screen.
+3. Level Selection Screen.
+4. Main Gameplay Screen.
+5. Pause Popup.
+6. Level Complete Popup.
+7. Level Failed Popup.
+8. Daily Reward Popup.
+9. Shop Screen.
+10. Booster Selection / Inventory.
+11. Achievement Screen.
+12. Settings Popup.
+13. Exit Confirmation Popup.
+14. Ad Unavailable Feedback State.
+15. Reusable UI Component Library.
+16. Color Palette and Typography Guide.
+17. Button and Popup State Variants.
+18. Gameplay HUD component specification.
+
+For every screen:
+- Show the full screen at realistic Android portrait proportions.
+- Keep text readable.
+- Show all important buttons and states.
+- Maintain the same visual language.
+- Do not omit screens because they are secondary.
+- Do not use unrelated sample content.
+
+============================================================
+23. DESIGN QUALITY CHECKLIST
+============================================================
+
+Before considering the design complete, verify:
+
+[ ] It looks like a real classic Bubble Shooter game.
+[ ] It has an original and recognizable visual identity.
+[ ] The Home Screen has a clear Play button.
+[ ] The Gameplay Screen gives maximum priority to the bubble board.
+[ ] The Cannon and current/next bubbles are easy to understand.
+[ ] Score, level, and remaining shots are readable.
+[ ] Level Selection supports unlimited progression.
+[ ] Completed, current, and locked levels look different.
+[ ] Popups look like game UI, not paper documents.
+[ ] No generic white paper cards or spreadsheet layouts.
+[ ] Buttons have clear interaction states.
+[ ] Unity Ads placements have reserved, non-intrusive UI areas.
+[ ] Rewarded Ads are clearly optional.
+[ ] No ads cover active gameplay.
+[ ] The design adapts to different Android screen sizes.
+[ ] All required screens are included.
+[ ] Reusable components are consistent.
+[ ] The final design is polished enough for a commercial casual game.
+
+============================================================
+24. FINAL INSTRUCTION TO STITCH
+============================================================
+
+Create a cohesive, premium-quality, original Classic Bubble Shooter Android game UI using every requirement in this document.
+
+Prioritize the Main Gameplay Screen, Home Screen, Level Selection, and result popups. The game must feel like a polished, familiar classic bubble shooter, but it must not copy the exact branding, artwork, layout, icons, or proprietary visual assets of another game.
+
+Do not simplify the work into a generic dashboard.
+Do not turn the UI into a paper/document design.
+Do not create a futuristic sci-fi interface.
+Do not invent additional game modes.
+Do not remove important gameplay controls.
+Do not use placeholder rectangles where finished visual components are expected.
+
+Use a consistent design system, original game artwork, carefully designed rounded game panels, tactile buttons, glossy 2D bubbles, friendly illustrations, clear hierarchy, and smooth visual feedback.
+
+Build all required screens and reusable components as one coherent product. Make the result visually complete, practical for implementation in Godot 4.x, and ready for developer handoff.
+
+END OF MASTER PROMPT

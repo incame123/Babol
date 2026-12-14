@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splash &amp; Loading — Bubble Shooter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00B8E6',
+        'on-primary': '#001F28',
+        'primary-container': '#00D2FF',
+        'on-primary-container': '#002B38',
+        'secondary': '#2A3E84',
+        'on-secondary': '#F0F6FF',
+        'secondary-container': '#1E2D66',
+        'on-secondary-container': '#D6E4FF',
+        'accent': '#FFC82C',
+        'on-accent': '#291800',
+        'success': '#22D86A',
+        'on-success': '#042912',
+        'warning': '#FF9124',
+        'on-warning': '#2B1200',
+        'error': '#E02847',
+        'on-error': '#FFFFFF',
+        'background': '#0D1536',
+        'on-background': '#F4F8FF',
+        'surface': '#141E4A',
+        'surface-container-low': '#10193D',
+        'surface-container': '#1B285E',
+        'surface-container-high': '#243575',
+        'surface-container-highest': '#2F438F',
+        'on-surface': '#F4F8FF',
+        'on-surface-variant': '#B4C4EC',
+        'outline': '#7A8EC2',
+        'outline-variant': '#364A8C',
+        'scrim': '#060A1F',
+        'bubble-red': '#FF3D5A',
+        'bubble-blue': '#1DA1FF',
+        'bubble-yellow': '#FFD21E',
+        'bubble-green': '#22D86A',
+        'bubble-purple': '#A84DFF',
+        'bubble-orange': '#FF8A1F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '80ms',
+        'popup-enter': '220ms',
+        'popup-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'popup-enter': '0ms',
+        'popup-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'popup-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'popup-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-background overflow-hidden flex flex-col items-center justify-between px-gutter-xl py-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle Decorative Bubble Pattern Background -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-25" aria-hidden="true">
+      <div class="absolute -top-8 -left-8 w-36 h-36 rounded-full bg-surface-container-high"></div>
+      <div class="absolute top-24 -right-10 w-44 h-44 rounded-full bg-surface-container"></div>
+      <div class="absolute bottom-28 -left-12 w-40 h-40 rounded-full bg-surface-container"></div>
+      <div class="absolute -bottom-10 right-6 w-32 h-32 rounded-full bg-surface-container-high"></div>
+    </div>
+
+    <!-- Top Safe Area Spacer -->
+    <div class="h-8" aria-hidden="true"></div>
+
+    <!-- Center Logo & Animated Bubble Cluster -->
+    <section class="relative z-10 flex flex-col items-center text-center gap-gutter-xl">
+      <!-- Bubble Trail Cluster -->
+      <div class="relative flex items-center justify-center w-52 h-36" aria-hidden="true">
+        <div class="absolute left-2 top-8 w-12 h-12 rounded-full bg-bubble-red shadow-lg border-b-4 border-scrim/30 flex items-start justify-start p-2">
+          <span class="w-3 h-3 rounded-full bg-on-error/60"></span>
+        </div>
+        <div class="absolute left-12 top-2 w-14 h-14 rounded-full bg-bubble-yellow shadow-lg border-b-4 border-scrim/30 flex items-start justify-start p-2.5">
+          <span class="w-3.5 h-3.5 rounded-full bg-on-error/70"></span>
+        </div>
+        <div class="relative z-10 w-20 h-20 rounded-full bg-bubble-blue shadow-2xl border-b-4 border-scrim/40 flex items-center justify-center">
+          <span class="absolute top-2.5 left-3.5 w-5 h-3.5 rounded-full bg-on-error/60 -rotate-12"></span>
+          <span class="material-symbols-outlined text-on-error text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;">bubble_chart</span>
+        </div>
+        <div class="absolute right-12 top-3 w-14 h-14 rounded-full bg-bubble-green shadow-lg border-b-4 border-scrim/30 flex items-start justify-start p-2.5">
+          <span class="w-3.5 h-3.5 rounded-full bg-on-error/60"></span>
+        </div>
+        <div class="absolute right-2 top-9 w-12 h-12 rounded-full bg-bubble-purple shadow-lg border-b-4 border-scrim/30 flex items-start justify-start p-2">
+          <span class="w-3 h-3 rounded-full bg-on-error/60"></span>
+        </div>
+      </div>
+
+      <!-- Game Title Emblem -->
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-primary border border-outline-variant/40">
+          <span class="font-label text-label-sm tracking-wider" data-design-text-token="label-sm">CLASSIC ARCADE</span>
+        </span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-background tracking-tight drop-shadow">
+          BUBBLE SHOOTER
+        </h1>
+      </div>
+    </section>
+
+    <!-- Bottom Loading Progress -->
+    <section class="relative z-10 w-full max-w-xs flex flex-col items-center gap-gutter-md pb-gutter-lg" aria-label="Loading progress">
+      <div class="w-full h-5 rounded-full bg-surface-container-low p-1 border border-outline-variant/40 shadow-inner overflow-hidden">
+        <div class="h-full w-3/4 rounded-full bg-primary-container flex items-center justify-end pr-1.5 shadow">
+          <span class="w-2 h-2 rounded-full bg-on-primary-container/40"></span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between w-full px-gutter-xs">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Getting bubbles ready...</p>
+        <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">75%</span>
+      </div>
+    </section>
+
+  </main>
+
+
+</body></html>

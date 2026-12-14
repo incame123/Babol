@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Gameplay — Bubble Shooter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00B8E6',
+        'on-primary': '#001F28',
+        'primary-container': '#00D2FF',
+        'on-primary-container': '#002B38',
+        'secondary': '#2A3E84',
+        'on-secondary': '#F0F6FF',
+        'secondary-container': '#1E2D66',
+        'on-secondary-container': '#D6E4FF',
+        'accent': '#FFC82C',
+        'on-accent': '#291800',
+        'success': '#22D86A',
+        'on-success': '#042912',
+        'warning': '#FF9124',
+        'on-warning': '#2B1200',
+        'error': '#E02847',
+        'on-error': '#FFFFFF',
+        'background': '#0D1536',
+        'on-background': '#F4F8FF',
+        'surface': '#141E4A',
+        'surface-container-low': '#10193D',
+        'surface-container': '#1B285E',
+        'surface-container-high': '#243575',
+        'surface-container-highest': '#2F438F',
+        'on-surface': '#F4F8FF',
+        'on-surface-variant': '#B4C4EC',
+        'outline': '#7A8EC2',
+        'outline-variant': '#364A8C',
+        'scrim': '#060A1F',
+        'bubble-red': '#FF3D5A',
+        'bubble-blue': '#1DA1FF',
+        'bubble-yellow': '#FFD21E',
+        'bubble-green': '#22D86A',
+        'bubble-purple': '#A84DFF',
+        'bubble-orange': '#FF8A1F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '80ms',
+        'popup-enter': '220ms',
+        'popup-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'popup-enter': '0ms',
+        'popup-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'popup-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'popup-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-background overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- A. TOP HUD: Pause, Level, Score, Remaining Shots -->
+    <header class="relative z-20 px-page-margin pt-gutter-md pb-gutter-sm bg-surface-container-low/90 border-b border-outline-variant/30 flex items-center justify-between gap-gutter-sm">
+      <!-- Pause Button -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause game" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-high text-on-surface border-b-4 border-scrim/50 shadow-md active:translate-y-0.5 transition-transform duration-press ease-press">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+      </button>
+
+      <!-- Level & Objective Pill -->
+      <div class="flex flex-col items-center">
+        <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">LEVEL 24</span>
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-0.5 rounded-full bg-surface-container text-on-surface border border-outline-variant/30">
+          <span class="material-symbols-outlined text-[14px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">12,450</span>
+        </div>
+      </div>
+
+      <!-- Remaining Shots Pill -->
+      <div class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-1 rounded-full bg-surface-container-high border-b-4 border-scrim/40 shadow-md">
+        <span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">adjust</span>
+        <div class="flex flex-col items-end leading-none">
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">18</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SHOTS</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- B. BUBBLE BOARD (Primary Visual Focus) -->
+    <main class="relative flex-1 flex flex-col justify-between px-gutter-sm pt-gutter-md pb-gutter-sm">
+
+      <!-- Hexagonal Bubble Formation -->
+      <section aria-label="Bubble puzzle board" class="relative z-10 flex flex-col items-center gap-1 pt-gutter-xs">
+        <!-- Row 1 (8 bubbles) -->
+        <div class="flex items-center justify-center gap-1">
+          <div class="w-10 h-10 rounded-full bg-bubble-red border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-red border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-blue border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-blue border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-yellow border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/75 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-yellow border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/75 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-green border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-purple border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+        </div>
+
+        <!-- Row 2 (7 bubbles offset) -->
+        <div class="flex items-center justify-center gap-1">
+          <div class="w-10 h-10 rounded-full bg-bubble-red border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-yellow border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/75 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-blue border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-green border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-green border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-purple border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-orange border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+        </div>
+
+        <!-- Row 3 (8 bubbles) -->
+        <div class="flex items-center justify-center gap-1">
+          <div class="w-10 h-10 rounded-full bg-bubble-purple border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-yellow border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/75 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-orange border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-orange border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-blue border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-red border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-green border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-blue border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+        </div>
+
+        <!-- Row 4 (7 bubbles offset) -->
+        <div class="flex items-center justify-center gap-1">
+          <div class="w-10 h-10 rounded-full bg-bubble-blue border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-blue border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-green border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-red border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-purple border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-yellow border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/75 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-orange border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+        </div>
+
+        <!-- Row 5 (partial cluster) -->
+        <div class="flex items-center justify-center gap-1">
+          <div class="w-10 h-10 opacity-0"></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-green border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-red border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-red border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 opacity-0"></div>
+          <div class="w-10 h-10 rounded-full bg-bubble-blue border-b-4 border-scrim/35 shadow-md flex items-start justify-start p-1.5"><span class="w-2.5 h-2 rounded-full bg-on-error/65 -rotate-12"></span></div>
+          <div class="w-10 h-10 opacity-0"></div>
+        </div>
+      </section>
+
+      <!-- Subtle Dotted Aiming Trajectory Guide -->
+      <div class="relative flex-1 flex items-center justify-center pointer-events-none" aria-hidden="true">
+        <svg class="w-full h-56 overflow-visible" viewBox="0 0 320 220" fill="none">
+          <line x1="160" y1="210" x2="265" y2="95" stroke="#00D2FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" opacity="0.8"></line>
+          <line x1="265" y1="95" x2="180" y2="12" stroke="#00D2FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" opacity="0.55"></line>
+          <circle cx="180" cy="12" r="14" stroke="#00D2FF" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.7"></circle>
+        </svg>
+      </div>
+
+      <!-- C. SHOOTING AREA: Cannon, Current Bubble, Next Bubble & Swap -->
+      <section aria-label="Bubble cannon and controls" class="relative z-10 flex flex-col items-center gap-gutter-md pb-gutter-xs">
+        <div class="w-full flex items-end justify-center gap-gutter-xl px-gutter-md">
+
+          <!-- Next Bubble Preview + Swap -->
+          <button type="button" aria-label="Swap current and next bubble" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container border-b-4 border-scrim/50 shadow-md active:translate-y-0.5 transition-transform duration-press ease-press">
+            <span class="w-8 h-8 rounded-full bg-bubble-blue border-b-2 border-scrim/40 shadow-inner flex items-start justify-start p-1">
+              <span class="w-2 h-1.5 rounded-full bg-on-error/65"></span>
+            </span>
+            <span class="material-symbols-outlined text-[20px] text-primary">swap_horiz</span>
+          </button>
+
+          <!-- Friendly Rounded Cannon -->
+          <div class="relative flex flex-col items-center">
+            <!-- Aiming Barrel -->
+            <div class="w-16 h-20 rounded-t-full rounded-b-xl bg-surface-container-highest border-2 border-outline-variant/60 shadow-xl flex flex-col items-center justify-start pt-2 rotate-12 origin-bottom">
+              <!-- Loaded Current Bubble -->
+              <div class="w-11 h-11 rounded-full bg-bubble-red border-b-4 border-scrim/40 shadow-lg flex items-start justify-start p-1.5">
+                <span class="w-3 h-2 rounded-full bg-on-error/70 -rotate-12"></span>
+              </div>
+            </div>
+            <!-- Cannon Base -->
+            <div class="w-24 h-7 -mt-3 rounded-full bg-surface-container border-b-4 border-scrim/60 shadow-xl flex items-center justify-center">
+              <span class="w-10 h-1.5 rounded-full bg-primary/60"></span>
+            </div>
+          </div>
+
+          <!-- Objective Mini Indicator -->
+          <div class="flex flex-col items-center px-gutter-md py-gutter-xs rounded-xl bg-surface-container border border-outline-variant/30">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">LEFT</span>
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">28</span>
+          </div>
+        </div>
+
+        <!-- D. COMPACT BOOSTER TRAY (Only when available, zero menu clutter) -->
+        <div class="flex items-center justify-center gap-gutter-md pt-gutter-xs">
+          <!-- Aim Guide Booster -->
+          <button type="button" class="relative inline-flex items-center justify-center w-14 h-14 rounded-xl bg-surface-container-high border-b-4 border-scrim/50 shadow-md active:translate-y-0.5 transition-transform duration-press ease-press" aria-label="Aim Guide Booster (3 left)">
+            <span class="material-symbols-outlined text-[26px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">ads_click</span>
+            <span class="absolute -top-2 -right-2 inline-flex items-center justify-center min-w-6 h-6 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums shadow" data-design-text-token="label-sm">3</span>
+          </button>
+
+          <!-- Color Swap Booster -->
+          <button type="button" class="relative inline-flex items-center justify-center w-14 h-14 rounded-xl bg-surface-container-high border-b-4 border-scrim/50 shadow-md active:translate-y-0.5 transition-transform duration-press ease-press" aria-label="Color Rainbow Booster (2 left)">
+            <span class="material-symbols-outlined text-[26px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;">palette</span>
+            <span class="absolute -top-2 -right-2 inline-flex items-center justify-center min-w-6 h-6 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums shadow" data-design-text-token="label-sm">2</span>
+          </button>
+
+          <!-- Extra Shots Booster -->
+          <button type="button" class="relative inline-flex items-center justify-center w-14 h-14 rounded-xl bg-surface-container-high border-b-4 border-scrim/50 shadow-md active:translate-y-0.5 transition-transform duration-press ease-press" aria-label="Extra 5 Shots Booster (1 left)">
+            <span class="material-symbols-outlined text-[26px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">add_circle</span>
+            <span class="absolute -top-2 -right-2 inline-flex items-center justify-center min-w-6 h-6 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums shadow" data-design-text-token="label-sm">1</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

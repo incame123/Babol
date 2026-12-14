@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level Selection — Bubble Shooter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00B8E6',
+        'on-primary': '#001F28',
+        'primary-container': '#00D2FF',
+        'on-primary-container': '#002B38',
+        'secondary': '#2A3E84',
+        'on-secondary': '#F0F6FF',
+        'secondary-container': '#1E2D66',
+        'on-secondary-container': '#D6E4FF',
+        'accent': '#FFC82C',
+        'on-accent': '#291800',
+        'success': '#22D86A',
+        'on-success': '#042912',
+        'warning': '#FF9124',
+        'on-warning': '#2B1200',
+        'error': '#E02847',
+        'on-error': '#FFFFFF',
+        'background': '#0D1536',
+        'on-background': '#F4F8FF',
+        'surface': '#141E4A',
+        'surface-container-low': '#10193D',
+        'surface-container': '#1B285E',
+        'surface-container-high': '#243575',
+        'surface-container-highest': '#2F438F',
+        'on-surface': '#F4F8FF',
+        'on-surface-variant': '#B4C4EC',
+        'outline': '#7A8EC2',
+        'outline-variant': '#364A8C',
+        'scrim': '#060A1F',
+        'bubble-red': '#FF3D5A',
+        'bubble-blue': '#1DA1FF',
+        'bubble-yellow': '#FFD21E',
+        'bubble-green': '#22D86A',
+        'bubble-purple': '#A84DFF',
+        'bubble-orange': '#FF8A1F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '80ms',
+        'popup-enter': '220ms',
+        'popup-exit': '140ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'popup-enter': '0ms',
+        'popup-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'popup-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'popup-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-20 bg-background/95 border-b border-outline-variant/30 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to Home" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-high text-on-surface border-b-4 border-scrim/50 shadow-md active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <h1 class="font-headline text-headline-lg-mobile text-on-background" data-design-text-token="headline-lg-mobile">LEVELS</h1>
+      </div>
+
+      <!-- Coin Balance -->
+      <div class="inline-flex items-center gap-gutter-sm min-h-[40px] px-gutter-md py-1 rounded-full bg-surface-container border-b-4 border-scrim/40 shadow-md">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-accent text-on-accent">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">monetization_on</span>
+        </span>
+        <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">2,450</span>
+      </div>
+    </header>
+
+    <!-- Progress & Jump-to-Current Shortcut -->
+    <section class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm bg-surface-container-low border-b border-outline-variant/20">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-accent text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">67 / 72 Stars</span>
+      </div>
+      <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary border-b-2 border-on-primary/30 shadow-sm active:translate-y-0.5 transition-transform duration-press ease-press">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">my_location</span>
+        <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">JUMP TO LV. 24</span>
+      </button>
+    </section>
+
+    <!-- Scrollable Level Grid (Supports Unlimited Progression) -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+
+      <!-- Chapter / Milestone Header -->
+      <div class="flex items-center justify-between px-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Levels 16 – 30</span>
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Unlimited Mode</span>
+      </div>
+
+      <!-- 4-Column Tactile Game-Piece Level Grid -->
+      <div class="grid grid-cols-4 gap-gutter-md">
+        <!-- Completed Level 16 (3 Stars) -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container border-b-4 border-scrim/50 shadow-md hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">16</span>
+          <div class="flex items-center gap-0.5 text-accent" aria-label="3 of 3 stars">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+        </button>
+
+        <!-- Completed Level 17 (2 Stars) -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container border-b-4 border-scrim/50 shadow-md hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">17</span>
+          <div class="flex items-center gap-0.5" aria-label="2 of 3 stars">
+            <span class="material-symbols-outlined text-[14px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px] text-outline">star</span>
+          </div>
+        </button>
+
+        <!-- Completed Level 18 (3 Stars) -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container border-b-4 border-scrim/50 shadow-md hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">18</span>
+          <div class="flex items-center gap-0.5 text-accent" aria-label="3 of 3 stars">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+        </button>
+
+        <!-- Completed Level 19 (3 Stars) -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container border-b-4 border-scrim/50 shadow-md hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">19</span>
+          <div class="flex items-center gap-0.5 text-accent" aria-label="3 of 3 stars">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+        </button>
+
+        <!-- Completed Level 20 (3 Stars) -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container border-b-4 border-scrim/50 shadow-md hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">20</span>
+          <div class="flex items-center gap-0.5 text-accent" aria-label="3 of 3 stars">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+        </button>
+
+        <!-- Completed Level 21 (2 Stars) -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container border-b-4 border-scrim/50 shadow-md hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">21</span>
+          <div class="flex items-center gap-0.5" aria-label="2 of 3 stars">
+            <span class="material-symbols-outlined text-[14px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px] text-outline">star</span>
+          </div>
+        </button>
+
+        <!-- Completed Level 22 (3 Stars) -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container border-b-4 border-scrim/50 shadow-md hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">22</span>
+          <div class="flex items-center gap-0.5 text-accent" aria-label="3 of 3 stars">
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          </div>
+        </button>
+
+        <!-- Completed Level 23 (1 Star) -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container border-b-4 border-scrim/50 shadow-md hover:bg-surface-container-high active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">23</span>
+          <div class="flex items-center gap-0.5" aria-label="1 of 3 stars">
+            <span class="material-symbols-outlined text-[14px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            <span class="material-symbols-outlined text-[14px] text-outline">star</span>
+            <span class="material-symbols-outlined text-[14px] text-outline">star</span>
+          </div>
+        </button>
+
+        <!-- CURRENT UNLOCKED LEVEL 24 -->
+        <button type="button" aria-current="true" class="relative flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-primary-container text-on-primary-container border-b-4 border-on-primary/40 ring-4 ring-accent shadow-xl active:translate-y-0.5 transition-transform duration-press ease-press">
+          <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">24</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">PLAY</span>
+        </button>
+
+        <!-- Locked Level 25 -->
+        <button type="button" disabled aria-label="Level 25 Locked" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container-low text-on-surface-variant opacity-70 cursor-not-allowed">
+          <span class="font-title text-title-md tabular-nums" data-design-text-token="title-md">25</span>
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">lock</span>
+        </button>
+
+        <!-- Locked Level 26 -->
+        <button type="button" disabled aria-label="Level 26 Locked" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container-low text-on-surface-variant opacity-70 cursor-not-allowed">
+          <span class="font-title text-title-md tabular-nums" data-design-text-token="title-md">26</span>
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">lock</span>
+        </button>
+
+        <!-- Locked Level 27 -->
+        <button type="button" disabled aria-label="Level 27 Locked" class="flex flex-col items-center justify-center gap-1 p-gutter-sm min-h-[76px] rounded-xl bg-surface-container-low text-on-surface-variant opacity-70 cursor-not-allowed">
+          <span class="font-title text-title-md tabular-nums" data-design-text-token="title-md">27</span>
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">lock</span>
+        </button>
+      </div>
+
+      <!-- Large Number / Unlimited Progression Preview Card -->
+      <div class="rounded-xl bg-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md border-t border-outline-variant/30">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Endless Journey</span>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Scroll or jump to any milestone (1,250+).</p>
+        </div>
+        <span class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-surface-container-high text-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">1,250</span>
+      </div>
+
+    </main>
+
+    <!-- Reserved Unity Ads Banner Area -->
+    <footer class="w-full px-page-margin pb-gutter-sm pt-gutter-xs bg-background">
+      <div class="w-full h-[52px] rounded-lg bg-surface-container-low border border-outline-variant/30 flex items-center justify-center">
+        <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">RESERVED BANNER AD AREA (320×50)</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

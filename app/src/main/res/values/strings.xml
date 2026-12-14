@@ -1,0 +1,65 @@
+<resources>
+    <string name="app_name">Bubble Pop Kingdom</string>
+
+    <!-- Top HUD -->
+    <string name="hud_level">Level</string>
+    <string name="hud_score">Score</string>
+    <string name="hud_shots">Shots</string>
+    <string name="cd_pause">Pause game</string>
+    <string name="cd_sound_toggle">Toggle sound</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_close">Close</string>
+
+    <!-- Launcher & Reserve Bubbles -->
+    <string name="cd_swap_left_bubble">Swap left reserve bubble into launcher</string>
+    <string name="cd_swap_right_bubble">Swap right reserve bubble into launcher</string>
+    <string name="cd_active_bubble">Current shooting bubble</string>
+    <string name="hint_drag_to_cancel">Release to cancel shot</string>
+
+    <!-- Boosters -->
+    <string name="booster_swap">Swap</string>
+    <string name="booster_aim">Aim Assist</string>
+    <string name="booster_rainbow">Rainbow</string>
+    <string name="booster_bomb">Bomb</string>
+    <string name="booster_extra_shots">+5 Shots</string>
+    <string name="cd_booster_swap">Cycle reserve bubbles</string>
+    <string name="cd_booster_aim">Activate extended aim assist</string>
+    <string name="cd_booster_rainbow">Equip Rainbow wild bubble</string>
+    <string name="cd_booster_bomb">Equip Bomb blast bubble</string>
+    <string name="cd_booster_extra_shots">Add 5 extra shots</string>
+
+    <!-- Popups & Screens -->
+    <string name="title_paused">PAUSED</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_restart">Restart</string>
+    <string name="action_levels">Levels</string>
+    <string name="action_home">Home</string>
+    <string name="action_play">PLAY</string>
+    <string name="action_continue_level">Level %1$d</string>
+
+    <string name="title_level_complete">LEVEL COMPLETE!</string>
+    <string name="title_game_over">TRY AGAIN</string>
+    <string name="msg_out_of_shots">You ran out of shots. Give it another go!</string>
+    <string name="msg_danger_line">The bubbles reached the magic barrier!</string>
+    <string name="action_next_level">Next Level</string>
+    <string name="action_retry">Try Again</string>
+    <string name="label_coins_earned">+%1$d Coins</string>
+    <string name="label_shots_bonus">Shots Bonus: +%1$d</string>
+
+    <string name="title_settings">SETTINGS</string>
+    <string name="setting_sound">Sound Effects</string>
+    <string name="setting_music">Background Music</string>
+    <string name="setting_vibration">Haptic Vibration</string>
+    <string name="setting_colorblind">Bubble Symbols</string>
+
+    <string name="title_levels">LEVELS</string>
+    <string name="title_daily_reward">DAILY REWARD</string>
+    <string name="action_claim">Claim</string>
+    <string name="label_claimed">Claimed</string>
+    <string name="title_shop">BOOSTER SHOP</string>
+    <string name="action_buy">Buy</string>
+
+    <string name="danger_warning">Bubbles descending!</string>
+    <string name="row_pressure_label">Next row in %1$d</string>
+</resources>

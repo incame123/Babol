@@ -1,0 +1,6 @@
+{
+  "name": "Bubble Pop Kingdom",
+  "description": "A modern open-sky classic Bubble Shooter puzzle game featuring a three-bubble launcher, smooth descending rows, boosters, and relaxing music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
